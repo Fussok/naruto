@@ -261,16 +261,16 @@
     function calcMemberPower(m, rank) {
       const rm = RANK_MULTIPLIER[rank || "D"] || 1.0;
       let p = 0;
+      // Chakra
+      p += (m.chActual || 0) * 0.25;
       // Vitalidad base
       p += (m.vitActual || 0) * 0.1;
-      // Chakra
-      p += (m.chActual || 0) * 0.08;
       // Velocidad
       p += (m.velocidadManual || 10) * 2;
       // Resistencia
-      p += (m.resistencia || m.resistenciaManual || 0) * 1.5;
+      p += (m.resistencia || m.resistenciaManual || 0) * 3;
       // Defensa pasiva
-      p += (m.defensaPasiva || 0) * 0.5;
+      p += (m.defensaPasiva || 0) * 1.5;
       // Reflejos y Percepcion (bonus lineal)
       p += (m.reflejos || 0) * 5;
       p += (m.percepcion || 0) * 5;
@@ -894,6 +894,9 @@
                   <button class="btn round-btn-sm" id="prevRoundBtn">◀ Anterior</button>
                   <button class="btn primary round-btn-sm" id="nextRoundBtn">Siguiente ▶</button>
                   <button class="btn round-btn-sm" id="exportTxtBtn" title="Exportar log" style="font-size:10px;">TXT</button>
+                  <button class="btn round-btn-sm" id="exportJsonBtn" title="Exportar combate JSON" style="font-size:10px;">JSON</button>
+                  <button class="btn round-btn-sm" id="importJsonBtn" title="Importar combate JSON" style="font-size:10px;">IMP</button>
+                  <input type="file" id="importCombatJsonInput" style="display:none;" accept=".json">
                   <button class="btn round-btn-sm danger" id="clearLogBtn" style="padding:3px 6px;">✕</button>
                 </div>
               </div>
@@ -1267,8 +1270,28 @@
     });
 
     // 2. Procesar historial
+    let stopReplay = false;
     c.log.forEach(item => {
-      if(item.isRoundHeader) return;
+      if(stopReplay) return;
+      if(item.isRoundHeader) {
+        const headerRound = item.ronda;
+        if(c.rondaActual === "PREPARACION" && headerRound !== "PREPARACION") {
+          stopReplay = true;
+          return;
+        }
+        if(c.rondaActual !== "PREPARACION" && headerRound !== "PREPARACION" && parseInt(headerRound) > parseInt(c.rondaActual)) {
+          stopReplay = true;
+          return;
+        }
+        Object.keys(c.equipoAcciones).forEach(eq => {
+          c.equipoAcciones[eq].actual = c.equipoAcciones[eq].max;
+        });
+        c.acciones0CHActual = c.acciones0CHMax;
+        Object.keys(c.combatientesExtra).forEach(key => {
+          c.combatientesExtra[key].acciones0CHActual = c.combatientesExtra[key].acciones0CHMax || 2;
+        });
+        return;
+      }
 
       const cost = parseFloat(item.costeCh) || 0;
       const heal = parseFloat(item.curacion) || 0;
@@ -1417,6 +1440,7 @@
 
       // DoT tick GLOBAL: si consume ACC, TODOS los DoTs activos de TODOS los personajes hacen tick
       if (consumeAcc) {
+        item.dotTicks = [];
         const allTargets = [];
         allTargets.push({ name: c.nombre, ref: c });
         Object.keys(c.combatientesExtra).forEach(key => {
@@ -2297,6 +2321,39 @@
     const exportTxtBtn = document.getElementById("exportTxtBtn");
     if(exportTxtBtn) exportTxtBtn.addEventListener("click", exportCombatLogTXT);
 
+    const exportJsonBtn = document.getElementById("exportJsonBtn");
+    if(exportJsonBtn) exportJsonBtn.addEventListener("click", () => {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(c, null, 2));
+      const a = document.createElement('a');
+      a.setAttribute("href", dataStr);
+      a.setAttribute("download", `combate_${c.nombre.replace(/\s+/g, "_")}_ronda${c.rondaActual}.json`);
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    });
+
+    const importJsonBtn = document.getElementById("importJsonBtn");
+    const importCombatJsonInput = document.getElementById("importCombatJsonInput");
+    if(importJsonBtn) importJsonBtn.addEventListener("click", () => { importCombatJsonInput.click(); });
+    if(importCombatJsonInput) importCombatJsonInput.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if(!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if(!imported.nombre) throw new Error("Formato no válido.");
+          Object.assign(c, imported);
+          save(); render();
+          alert(`Combate de "${c.nombre}" importado (ronda ${c.rondaActual}).`);
+        } catch(err) {
+          alert("Error al importar: " + err.message);
+        }
+        e.target.value = "";
+      };
+      reader.readAsText(file);
+    });
+
     // Control de Rondas
     document.getElementById("nextRoundBtn").addEventListener("click", () => {
       let nextRound;
@@ -2333,18 +2390,7 @@
       } else {
         c.rondaActual = parseInt(c.rondaActual) - 1;
       }
-      // Reset ACC compartida por equipo
-      Object.keys(c.equipoAcciones).forEach(eq => {
-        c.equipoAcciones[eq].actual = c.equipoAcciones[eq].max;
-      });
-      // Reset 0CH individual
-      c.acciones0CHActual = c.acciones0CHMax;
-      Object.keys(c.combatientesExtra).forEach(key => {
-        c.combatientesExtra[key].acciones0CHActual = c.combatientesExtra[key].acciones0CHMax || 2;
-      });
-      // Auto-reset grid movesLeft
       if(window.NSHGrid && window.NSHGrid.resetMovesLeft) window.NSHGrid.resetMovesLeft();
-      c.log.push({ id: uid(), isRoundHeader: true, ronda: c.rondaActual });
       recalculateAndApplyLogEffects(c);
       save(); render();
     });
