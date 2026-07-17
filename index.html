@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NSH · Calculadora de Shinobi PRO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="mark">忍 · NSH</span>
+      <h1>Shinobi Calc</h1>
+      <p>Estadísticas, atributos derivados y técnicas de tu personaje.</p>
+    </div>
+    <button class="new-char-btn" id="newCharBtn">+ Nuevo personaje</button>
+    
+    <div>
+      <div class="char-list-label">Personajes guardados</div>
+      <div class="char-list" id="charList"></div>
+    </div>
+
+    <!-- Exportar e Importar módulo -->
+    <div class="port-actions">
+      <button class="port-btn" id="exportCharBtn">Exportar Seleccionado</button>
+      <button class="port-btn" id="importCharBtn" onclick="document.getElementById('importFileInput').click()">Importar Personaje</button>
+      <input type="file" id="importFileInput" style="display: none;" accept=".json">
+    </div>
+    <div class="port-actions">
+      <button class="port-btn" onclick="document.getElementById('importEnemyJsonInput').click()" style="border-color:rgba(194,69,69,0.3);">Importar Enemigo (JSON)</button>
+      <input type="file" id="importEnemyJsonInput" style="display:none;" accept=".json">
+      <button class="port-btn" onclick="document.getElementById('importEnemyCsvInput').click()" style="border-color:rgba(194,69,69,0.3);">Importar Enemigo (CSV)</button>
+      <input type="file" id="importEnemyCsvInput" style="display:none;" accept=".csv">
+    </div>
+  </aside>
+
+  <main class="main" id="main"></main>
+</div>
+
+<script src="js/grid.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
