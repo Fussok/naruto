@@ -14,7 +14,7 @@ Calculadora de combate por equipos para RPG de shinobis (Naruto). Permite gestio
 - **Daño por objetivo** en historial de combate (campo `targetDmg` por entrada de registro)
 - **Campos VEL, RES%, DEF** editables por combatiente en las member cards
 - **Order de defensa contra daño recibido**: (1) Defensa fija de habilidades/técnicas → (2) Defensa pasiva (flat) → (3) Resistencia porcentual
-- **Probabilidad de victoria** dinámica calculada desde VIT, CH, ACC, 0CH, VEL, RES%, DEF, con multiplicadores de rango y bonuses por traits (+5 por nivel de REF/PER, +15 por dojutsu), penalizada por DoTs activos y extremidades dañadas
+- **Probabilidad de victoria** dinámica calculada desde VIT, CH, ACC, 0CH, VEL, RES%, DEF, con multiplicadores de rango y bonuses por traits (+3 por nivel de REF/PER, +15 por dojutsu, +25 por kuchiyose), penalizada por DoTs activos y extremidades dañadas
 - **Traits especiales** por personaje (healer, sensor, kuchiyose, 0CH, genjutsu, arma, debilidad, contenido limitado, dojutsu) con sistema de puntos y selector de objetivo
 - **Historial de combate** por rondas con registro manual de acciones y seguimiento de enemigos caídos
 - **Exportar TXT** del registro de combate (formato texto plano con rondas, daño, CDs, DoTs, ticks, estado final)
@@ -100,5 +100,5 @@ naruto/
 - Compatible con versiones anteriores del sistema de personajes
 - Las fórmulas de técnicas soportan expresiones matemáticas complejas con todas las estadísticas
 - El mapa de cuadrículas permite grids de hasta 80x80 celdas
-- REF y PER van de 0 a 6 y afectan la probabilidad de victoria (+5 por nivel)
+- REF y PER van de 0 a 6 y afectan la probabilidad de victoria (+3 por nivel)
 - El trait Dojutsu otorga +15 a la probabilidad de victoria

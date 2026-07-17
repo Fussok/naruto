@@ -262,9 +262,9 @@
       const rm = RANK_MULTIPLIER[rank || "D"] || 1.0;
       let p = 0;
       // Chakra
-      p += (m.chActual || 0) * 0.25;
+      p += (m.chActual || 0) * 0.5;
       // Vitalidad base
-      p += (m.vitActual || 0) * 0.1;
+      p += (m.vitActual || 0) * 0.3;
       // Velocidad
       p += (m.velocidadManual || 10) * 2;
       // Resistencia
@@ -272,12 +272,12 @@
       // Defensa pasiva
       p += (m.defensaPasiva || 0) * 1.5;
       // Reflejos y Percepcion (bonus lineal)
-      p += (m.reflejos || 0) * 5;
-      p += (m.percepcion || 0) * 5;
+      p += (m.reflejos || 0) * 3;
+      p += (m.percepcion || 0) * 3;
       // 0CH actions
-      p += (m.acciones0CHActual || 0) * 8;
+      p += (m.acciones0CHActual || 0) * 3;
       // Acciones compartidas del equipo
-      p += (m.accionesActuales || 0) * 5;
+      p += (m.accionesActuales || 0) * 2;
       // Penalización por DoTs activos
       if(m.activeDoTs) p -= m.activeDoTs.length * 25;
       // Penalización por extremidades dañadas
@@ -296,15 +296,15 @@
       let bonus = 0;
       if(!traits) return bonus;
       if(traits.healer) bonus += 30;
-      if(traits.sensor) bonus += 20;
-      if(traits.kuchiyose) bonus += 15;
+      if(traits.sensor) bonus += 15;
+      if(traits.kuchiyose) bonus += 25;
       if(traits.dojutsu) bonus += 15;
       if(traits.fuerte0CH) bonus += 10;
       if(traits.fuerteGenjutsu) bonus += 10;
       if(traits.dependeArma) bonus -= 5;
       if(traits.sin0CH) bonus -= 10;
       if(traits.debilidadPotencial) bonus -= 15;
-      if(traits.contenidoLimitado) bonus -= (traits.contenidoLimitadoPts || 0) * 2;
+      if(traits.contenidoLimitado) bonus += (traits.contenidoLimitadoPts || 0) * 2;
       return bonus;
     }
 
