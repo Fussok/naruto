@@ -933,7 +933,7 @@
                 </div>
                 <div class="manual-log-grid-row-3">
                   <div><label>Consume ACC</label><select id="mLogConsumeAcc"><option value="si" selected>Sí</option><option value="no">No</option></select></div>
-                  <div><label>Cuenta</label><select id="mLogNoCuenta"><option value="normal" selected>Normal</option><option value="no">No</option></select></div>
+                  <div><label>Afecta 0CH</label><select id="mLogNoCuenta"><option value="normal" selected>Sí</option><option value="no">No</option></select></div>
                   <div><label>Curación</label><input type="number" id="mLogHeal" placeholder="0" value="0"></div>
                 </div>
                 <div class="dot-form-section">
@@ -1296,7 +1296,7 @@
       const cost = parseFloat(item.costeCh) || 0;
       const heal = parseFloat(item.curacion) || 0;
       const noCuenta = item.noCuenta === "no";
-      const consumeCh = !noCuenta && cost > 1;
+      const consumeCh = cost > 1;
       const consumeAcc = item.consumeAcc === "si";
       const consume0CH = !noCuenta && cost <= 1;
 

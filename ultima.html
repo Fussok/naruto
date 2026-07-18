@@ -3720,9 +3720,9 @@ draw();updInfo();updLog();
                   </select>
                 </div>
                 <div>
-                  <label>Cuenta para el conteo</label>
+                  <label>Afecta 0CH</label>
                   <select id="mLogNoCuenta">
-                    <option value="normal" selected>Normal</option>
+                    <option value="normal" selected>Sí</option>
                     <option value="no">No (inmune)</option>
                   </select>
                 </div>
@@ -4066,7 +4066,7 @@ draw();updInfo();updLog();
       const cost = parseFloat(item.costeCh) || 0;
       const heal = parseFloat(item.curacion) || 0;
       const noCuenta = item.noCuenta === "no";
-      const consumeCh = !noCuenta && cost > 1;
+      const consumeCh = cost > 1;
       const consumeAcc = item.consumeAcc === "si";
       const consume0CH = !noCuenta && cost <= 1;
 
