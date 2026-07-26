@@ -1296,7 +1296,7 @@
       const cost = parseFloat(item.costeCh) || 0;
       const heal = parseFloat(item.curacion) || 0;
       const noCuenta = item.noCuenta === "no";
-      const consumeCh = cost > 1;
+      const consumeCh = cost >= 1;
       const consumeAcc = item.consumeAcc === "si";
       const consume0CH = !noCuenta && cost <= 1;
 
